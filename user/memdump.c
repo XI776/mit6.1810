@@ -61,5 +61,35 @@ void
 memdump(char *fmt, char *data)
 {
   // Your code here.
+  char *ptr = data;
+  for(char *f = fmt; *f != '\0'; f++) {
+    if(*f == 'i') {
+        printf("%d\n", *(int*)ptr);
+        ptr += 4;
+    }
+    else if(*f == 'p') {
+
+        printf("%llx\n", *(long long*)ptr);
+        ptr += 8;
+
+    }
+    else if(*f == 'h') {
+        printf("%d\n", *(short*)ptr);
+        ptr += 2;
+    }
+    else if(*f == 'c') {
+        printf("%c\n", *ptr);
+        ptr += 1;
+    }
+    else if(*f == 's') {
+        char* strptr = *(char**)ptr;
+        printf("%s\n", strptr);
+        ptr += 8;
+    }
+    else if(*f == 'S') {
+        printf("%s\n", ptr);
+        ptr += strlen(ptr) + 1; 
+    }
+  }
 
 }

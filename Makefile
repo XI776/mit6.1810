@@ -195,6 +195,9 @@ UPROGS=\
 	$U/_logstress\
 	$U/_forphan\
 	$U/_dorphan\
+	$U/_sleep\
+	$U/_sixfive\
+	$U/_find\
 
 
 
@@ -230,6 +233,10 @@ ifeq ($(LAB),thread)
 UPROGS += \
 	$U/_uthread
 
+# ifeq ($(LAB),sleep)
+# UPROGS += \
+# 	$U/_sleeptest
+# endif
 $U/uthread_switch.o : $U/uthread_switch.S
 	$(CC) $(CFLAGS) -c -o $U/uthread_switch.o $U/uthread_switch.S
 
@@ -275,7 +282,9 @@ UEXTRA=
 ifeq ($(LAB),util)
 	UEXTRA += user/findtest.sh
 	UEXTRA += user/sixfive.txt
+# 	UEXTRA += user/t1.txt
 	UPROGS += $U/_memdump
+
 endif
 
 
